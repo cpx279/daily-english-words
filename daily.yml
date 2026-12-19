@@ -1,0 +1,29 @@
+name: 每日英语单词推送
+
+# 触发方式：
+# 1. 定时：每天北京时间 08:00（= UTC 00:00）自动运行
+# 2. 手动：在 Actions 页面点 "Run workflow" 立即测试一次
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 安装依赖
+        run: pip install requests
+
+      - name: 推送每日单词
+        env:
+          SENDKEY: ${{ secrets.SENDKEY }}
+        run: python daily_words.py
