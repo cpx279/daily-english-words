@@ -1,7 +1,7 @@
 name: 每日英语单词推送
 on:
   schedule:
-    - cron: '0 0 * * *'
+    - cron: '5 0 * * *'
   workflow_dispatch:
 jobs:
   push:
